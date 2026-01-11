@@ -151,7 +151,7 @@ function renderHome() {
             ${displayPosts.map(post => {
                 const party = PARTIES.find(p => p.id === post.partyId);
                 return `
-                    <div class="bg-white rounded-[32px] p-6 border border-blue-50 shadow-sm hover:shadow-xl hover:shadow-blue-900/5 transition-all duration-500">
+                    <div class="bg-white rounded-[32px] p-5 md:p-6 border border-blue-50 shadow-sm hover:shadow-xl hover:shadow-blue-900/5 transition-all duration-500">
                         <div class="flex items-center justify-between mb-4">
                             <div class="flex items-center gap-3 cursor-pointer" onclick="navigateTo('profile', '${party.id}')">
                                 <div class="w-12 h-12 rounded-2xl flex items-center justify-center text-white font-black text-sm shadow-lg" style="background: ${party.color}">
@@ -189,19 +189,19 @@ function renderParties() {
             <h2 class="text-3xl font-[900] text-blue-950 tracking-tight">Candidates</h2>
             <p class="text-slate-400 font-medium">test_subtitle_text</p>
         </div>
-        <div class="grid gap-5">
+        <div class="grid gap-4 md:gap-5">
             ${PARTIES.map(p => `
-                <div onclick="navigateTo('profile', '${p.id}')" class="group relative bg-white p-6 rounded-[32px] border border-blue-50 flex items-center gap-5 cursor-pointer hover:border-blue-200 hover:shadow-2xl hover:shadow-blue-900/5 transition-all duration-500">
-                    <div class="w-20 h-20 rounded-[24px] flex items-center justify-center text-white font-black text-2xl shadow-xl transition-transform group-hover:scale-105" style="background: ${p.color}">
+                <div onclick="navigateTo('profile', '${p.id}')" class="group relative bg-white p-4 md:p-6 rounded-[32px] border border-blue-50 flex items-center gap-3 md:gap-5 cursor-pointer hover:border-blue-200 hover:shadow-2xl hover:shadow-blue-900/5 transition-all duration-500">
+                    <div class="w-16 h-16 md:w-20 md:h-20 rounded-[24px] flex items-center justify-center text-white font-black text-xl md:text-2xl shadow-xl transition-transform group-hover:scale-105 flex-shrink-0" style="background: ${p.color}">
                         ${p.shortName[0]}
                     </div>
-                    <div class="flex-1">
-                        <h3 class="font-extrabold text-blue-950 text-lg mb-1">${p.name}</h3>
-                        <p class="text-blue-600 text-[11px] font-black uppercase tracking-[3px] mb-2">${p.shortName}</p>
-                        <p class="text-slate-400 text-xs font-medium line-clamp-1">${p.bio}</p>
+                    <div class="flex-1 min-w-0">
+                        <h3 class="font-extrabold text-blue-950 text-base md:text-lg mb-0.5 md:mb-1 truncate">${p.name}</h3>
+                        <p class="text-blue-600 text-[10px] md:text-[11px] font-black uppercase tracking-[2px] md:tracking-[3px] mb-1 md:mb-2 truncate">${p.shortName}</p>
+                        <p class="text-slate-400 text-xs font-medium line-clamp-1 truncate">${p.bio}</p>
                     </div>
-                    <div class="w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center text-blue-300 group-hover:bg-blue-600 group-hover:text-white transition-all">
-                        <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                    <div class="w-8 h-8 md:w-10 md:h-10 rounded-full bg-blue-50 flex items-center justify-center text-blue-300 group-hover:bg-blue-600 group-hover:text-white transition-all flex-shrink-0">
+                        <i data-lucide="arrow-right" class="w-4 h-4 md:w-5 md:h-5"></i>
                     </div>
                 </div>
             `).join('')}
@@ -263,7 +263,7 @@ function renderProfile() {
             <i data-lucide="chevron-left" class="w-4 h-4 group-hover:-translate-x-1 transition-transform"></i> Back
         </button>
 
-        <div class="relative bg-white rounded-[40px] p-8 border border-blue-50 shadow-2xl shadow-blue-900/5 mb-8 overflow-hidden text-center">
+        <div class="relative bg-white rounded-[40px] p-6 md:p-8 border border-blue-50 shadow-2xl shadow-blue-900/5 mb-8 overflow-hidden text-center">
             <div class="absolute top-0 left-0 w-full h-24 opacity-10" style="background: ${p.color}"></div>
             <div class="relative z-10">
                 <div class="w-28 h-28 mx-auto bg-white rounded-[32px] flex items-center justify-center shadow-2xl mb-6 transform -rotate-3" style="color: ${p.color}; border: 8px solid white;">
